@@ -32,16 +32,15 @@ test('independent steps on different providers overlap, one provider never does'
   const peak = new Map();
   let total = 0;
   let totalPeak = 0;
-  let googleStarted;
-  const google = new Promise((resolve) => { googleStarted = resolve; });
+  const started = { openai: Promise.withResolvers(), google: Promise.withResolvers() };
   const { orchestrator } = harness(t, async ({ agent }) => {
     const provider = agent === 'gemini' ? 'google' : 'openai';
     active.set(provider, (active.get(provider) ?? 0) + 1);
     peak.set(provider, Math.max(peak.get(provider) ?? 0, active.get(provider)));
     totalPeak = Math.max(totalPeak, total += 1);
-    if (provider === 'google') googleStarted();
-    // The first call waits for the other provider, so the result does not depend on the speed of the computer.
-    await Promise.race([google, pause(5000)]);
+    // Each provider waits for the other one, so the result does not depend on the speed of the computer.
+    started[provider].resolve();
+    await Promise.race([Promise.all([started.openai.promise, started.google.promise]), pause(10_000)]);
     await pause(20);
     total -= 1;
     active.set(provider, active.get(provider) - 1);

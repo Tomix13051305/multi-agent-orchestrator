@@ -139,8 +139,7 @@ test('model settings of the caller are not passed to a fallback agent', async (t
 });
 
 test('one provider never runs two calls at once, different providers overlap', async (t) => {
-  let googleStarted;
-  const google = new Promise((resolve) => { googleStarted = resolve; });
+  const started = { openai: Promise.withResolvers(), google: Promise.withResolvers() };
   const active = { openai: 0, google: 0 };
   const peak = { openai: 0, google: 0, total: 0 };
   const { orchestrator } = harness(t, async ({ agent }) => {
@@ -148,8 +147,9 @@ test('one provider never runs two calls at once, different providers overlap', a
     active[provider] += 1;
     peak[provider] = Math.max(peak[provider], active[provider]);
     peak.total = Math.max(peak.total, active.openai + active.google);
-    if (provider === 'google') googleStarted();
-    await Promise.race([google, new Promise((resolve) => setTimeout(resolve, 5000))]);
+    // Each provider waits for the other one, so the result does not depend on the speed of the computer.
+    started[provider].resolve();
+    await Promise.race([Promise.all([started.openai.promise, started.google.promise]), new Promise((resolve) => setTimeout(resolve, 10_000))]);
     await new Promise((resolve) => setTimeout(resolve, 20));
     active[provider] -= 1;
     return { status: 'ok', answer: 'x' };

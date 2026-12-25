@@ -29,7 +29,7 @@ Statuses: `ok`, `limit`, `auth`, `network`, `denied`, `timeout`, `error`, `block
 
 Each task type has a configured order of agents. Once an agent has `routing.minSamples` reviewed answers for a type, its smoothed pass rate `(pass + 1) / (all + 2)` is used instead, compared with 50% for agents without enough data. Unknown verdicts count as answers without a pass. The local model is always last in this order and never gets write tasks.
 
-`codex` and `gpt` share one provider and one limit. After `limit` or `auth` the whole provider is skipped until the time in its message, or for a configured cooldown. Network errors and timeouts are retried on the same agent with growing delays, other errors once, then the next agent is used. `denied` and `blocked` are final. The result shows which agent did the work and why.
+`codex` and `gpt` share one provider and one limit. After `limit` or `auth` the whole provider is skipped until the time in its message (read as local time if it names no zone), or for a configured cooldown. Network errors and timeouts are retried on the same agent with growing delays, other errors once, then the next agent is used. `denied` and `blocked` are final. The result shows which agent did the work and why.
 
 The reviewer is `config.reviewer` (default `gpt`), also when the same agent did the work: the review is then a new run without the earlier conversation. If the reviewer is not available, the next agent is used. With `null`, an agent from another provider than the worker's is preferred. A review by the local model is marked `reviewerTier: "fallback"`.
 

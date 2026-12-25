@@ -52,7 +52,10 @@ function clock(hours, minutes, half) {
   return hour < 24 && Number(minutes) < 60 ? [hour, Number(minutes)] : null;
 }
 
-/** Read the reset time from a provider message, or return null when it is missing or unclear. */
+/**
+ * Read the reset time from a provider message, or return null when it is missing or unclear.
+ * A time without a zone is read as local time: the CLI that prints it runs on this computer for its user.
+ */
 export function parseResetTime(message, now = Date.now()) {
   const text = String(message ?? '').slice(0, 4000);
   if (!/try again|reset|available again|retry|until/i.test(text)) return null;

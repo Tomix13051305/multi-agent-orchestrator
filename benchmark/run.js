@@ -8,10 +8,13 @@ import { Orchestrator } from '../src/orchestrator.js';
 import { checkAnswer } from './checkers.js';
 import { TASKS } from './tasks.js';
 
+/** Model ids are saved, but a local model can be configured with a file path, which must not end up in published results. */
+const publicModel = (model) => (typeof model === 'string' && !/^[\w.:@-]{1,80}(?:\/[\w.:@-]{1,80})?$/.test(model) ? 'custom model' : model ?? null);
+
 /** Turn one orchestrator result into a benchmark record. Only these fields are saved. */
 export async function measure(task, agent, result) {
   const executions = result.attempts.filter(({ purpose, status }) => purpose === 'execute' && status === 'ok');
-  const base = { task: task.id, kind: task.id.split('-')[0], agent, model: executions[0]?.model ?? result.model ?? null, status: result.status, verdict: result.verdict, cycles: result.cycles, durationMs: result.attempts.reduce((sum, { durationMs }) => sum + (durationMs ?? 0), 0) };
+  const base = { task: task.id, kind: task.id.split('-')[0], agent, model: publicModel(executions[0]?.model ?? result.model), status: result.status, verdict: result.verdict, cycles: result.cycles, durationMs: result.attempts.reduce((sum, { durationMs }) => sum + (durationMs ?? 0), 0) };
   if (!executions.length) return { ...base, measured: false };
   const correct = [];
   for (const { answer } of executions) correct.push(await checkAnswer(task, answer));
@@ -19,7 +22,7 @@ export async function measure(task, agent, result) {
   for (const { purpose, verdict, cycle, model, agent: reviewer } of result.attempts) {
     if (purpose !== 'review' || !verdict) continue;
     const reviewed = executions.findIndex((execution) => execution.cycle === cycle);
-    reviews.push({ reviewer, model, verdict: verdict.status, correct: correct[reviewed] });
+    reviews.push({ reviewer, model: publicModel(model), verdict: verdict.status, correct: correct[reviewed] });
   }
   // "After" exists only when the loop really ran to its end.
   const complete = result.status === 'ok' && reviews.length === executions.length;

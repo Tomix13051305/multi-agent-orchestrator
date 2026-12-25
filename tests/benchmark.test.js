@@ -73,3 +73,14 @@ test('the report contains exactly the numbers of the results', () => {
   assert.equal(updateReadme('a <!-- benchmark:start -->old<!-- benchmark:end --> b', []), 'a <!-- benchmark:start -->\nNo results yet.\n<!-- benchmark:end --> b');
   assert.deepEqual(wilson(0, 0), null);
 });
+
+test('a model configured as a file path is not written to the results', async (t) => {
+  const file = path.join(tempDir(t), 'out.json');
+  const secretPath = ['C:', 'Users', 'someone', 'model.gguf'].join('\\');
+  const run = (model) => runBenchmark({ agents: ['codex'], tasks: tasks.slice(0, 1), file, config: { ...config, agents: { codex: { model }, gpt: { model } } }, runAgent: async ({ prompt }) => (isReview(prompt) ? verdict('pass') : { status: 'ok', answer: 'x' }), log: () => {} });
+  const { results: [record] } = await run(secretPath);
+  assert.deepEqual([record.model, record.reviews[0].model], ['custom model', 'custom model']);
+  assert.ok(!fs.readFileSync(file, 'utf8').includes('someone'));
+  fs.rmSync(file);
+  assert.equal((await run('qwen/qwen3-8b')).results[0].model, 'qwen/qwen3-8b');
+});
