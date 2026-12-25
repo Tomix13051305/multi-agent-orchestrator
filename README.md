@@ -109,6 +109,7 @@ More detail: [docs/architecture.md](docs/architecture.md) and [SECURITY.md](SECU
 
 - The program depends on the behaviour of external CLIs. A new version of a CLI can change its options or messages.
 - `codex` and `gpt` share one account limit, and often one model. A review by an agent of another provider is more independent.
+- Statistics choose the worker, not the reviewer. The reviewer is GPT unless you change `reviewer` in the configuration.
 - Routing by statistics needs reviewed tasks first. Until then the configured order is used.
 - Not tested with real services in version 1.0.0: Docker execution, and Gemini unless the benchmark table lists it.
 - `node:sqlite` prints an `ExperimentalWarning` on Node.js 22. It is harmless.
