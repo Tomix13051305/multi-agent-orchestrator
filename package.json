@@ -1,0 +1,14 @@
+{
+  "name": "multi-agent-orchestrator",
+  "version": "0.1.0",
+  "description": "Secure multi-agent AI orchestrator",
+  "type": "module",
+  "bin": { "mao": "src/cli.js" },
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --test --test-isolation=none",
+    "demo": "node examples/demo.js"
+  },
+  "license": "MIT",
+  "optionalDependencies": { "@openai/codex": "0.179.0" }
+}

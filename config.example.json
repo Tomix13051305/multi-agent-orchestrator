@@ -1,0 +1,10 @@
+{
+  "dataDir": ".mao",
+  "defaultAgent": "codex",
+  "reviewer": "gpt",
+  "providers": {
+    "local": {
+      "baseUrl": "http://localhost:1234/v1"
+    }
+  }
+}
