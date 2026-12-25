@@ -10,7 +10,8 @@ export const FAKE_AWS_KEY = ['AKIA', 'QWERTYUIOPASDFGH'].join('');
 export const FAKE_AI_KEY = ['sk', '-proj-', 'a1B2c3D4e5F6g7H8i9J0k1L2'].join('');
 
 export function tempDir(t, name = 'test', beforeRemoval = () => {}) {
-  const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), `mao ${name} ё-`)));
+  // The native version also expands short Windows names such as RUNNER~1.
+  const directory = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), `mao ${name} ё-`)));
   t.after(async () => { await beforeRemoval(); fs.rmSync(directory, { recursive: true, force: true, maxRetries: 5 }); });
   return directory;
 }

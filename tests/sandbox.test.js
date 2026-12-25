@@ -142,7 +142,7 @@ test('when a write fails, the changes made before it are undone', async (t) => {
   writeFiles(created.root, { 'a.txt': 'two', 'new/b.txt': 'b', 'z.txt': 'two' });
   const { rename } = fs.promises;
   t.mock.method(fs.promises, 'rename', async (from, to) => {
-    if (to === path.join(source, 'z.txt')) throw Object.assign(new Error('disk problem'), { code: 'EIO' });
+    if (path.basename(to) === 'z.txt') throw Object.assign(new Error('disk problem'), { code: 'EIO' });
     return rename(from, to);
   });
   await assert.rejects(apply({ allowDelete: true }), /Nothing was applied: disk problem$/);
