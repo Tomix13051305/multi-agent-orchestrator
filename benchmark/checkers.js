@@ -15,7 +15,7 @@ const check = (actual, expected) => { if (!isDeepStrictEqual(actual, expected)) 
 
 /**
  * Run model-written code in a separate Node process without file, process or worker permissions,
- * with an empty environment and a time limit. This limits accidents; it is not a strong sandbox,
+ * with a time limit and an empty environment (on Windows it contains only SYSTEMROOT, which Node.js needs to start). This limits accidents; it is not a strong sandbox,
  * and network access is not blocked.
  */
 async function runIsolated(program) {

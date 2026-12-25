@@ -26,7 +26,10 @@ export async function measure(task, agent, result) {
   }
   // "After" exists only when the loop really ran to its end.
   const complete = result.status === 'ok' && reviews.length === executions.length;
-  return { ...base, measured: complete, before: correct[0], after: complete ? correct.at(-1) : null, answers: correct, reviews };
+  // The task itself can be ok while the reviewer hit a limit; the record must name the real cause.
+  const failed = result.attempts.findLast(({ status }) => status !== 'ok');
+  const status = !complete && failed ? failed.status : result.status;
+  return { ...base, status, measured: complete, before: correct[0], after: complete ? correct.at(-1) : null, answers: correct, reviews };
 }
 
 /** Run all missing tasks. Results are saved after every task, so an interrupted run can go on later. */

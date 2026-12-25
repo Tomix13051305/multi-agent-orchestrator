@@ -59,7 +59,7 @@ test('provider failures are not counted as wrong answers', async (t) => {
   const limited = await runBenchmark({ agents: ['codex'], tasks, file, config, runAgent: async () => ({ status: 'limit', answer: '' }), log: () => {} });
   assert.deepEqual(limited.results.map(({ measured }) => measured), [false], 'the agent stops at the limit');
   const noReviewer = await runBenchmark({ agents: ['codex'], tasks, file, config, runAgent: async ({ prompt }) => (isReview(prompt) ? { status: 'denied', answer: '' } : { status: 'ok', answer: 'x' }), log: () => {} });
-  assert.ok(noReviewer.results.every(({ measured, after }) => !measured && after === null));
+  assert.ok(noReviewer.results.every(({ measured, after, status }) => !measured && after === null && status === 'denied'));
   assert.match(summaryTable(noReviewer.results), /\| codex \| .* \| - \| - \| - \| - \| 2 \|/);
 });
 
