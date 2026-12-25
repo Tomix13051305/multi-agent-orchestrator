@@ -22,7 +22,7 @@ for (const task of TASKS) {
   });
 }
 
-test('model-written code cannot read files, start processes, hang the checker or fake success', async () => {
+test('model-written code cannot read files, start processes or pass by ending the process early', async () => {
   const task = { kind: 'code', exportName: 'f', cases: [[[], 1]] };
   assert.equal(await checkAnswer(task, 'export const f = () => 1;'), true);
   assert.equal(await checkAnswer({ ...task, cases: [[[], []]] }, 'const names = Object.keys(process.env); export const f = () => names;'), true, 'the environment is empty');

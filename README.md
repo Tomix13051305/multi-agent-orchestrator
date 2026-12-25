@@ -123,7 +123,7 @@ npm run benchmark -- --agents codex,local
 npm run benchmark:report
 ```
 
-`npm run check` tests the syntax of all files and runs the test suite, which needs no network and no accounts. The benchmark uses real agents and your usage limit.
+`npm run check` tests the syntax of all files and runs the test suite, which needs no network and no accounts. The benchmark uses real agents and your usage limit. It also runs code written by the models on your computer, with network access and without a strong sandbox.
 
 ## License
 
