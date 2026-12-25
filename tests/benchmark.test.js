@@ -25,6 +25,7 @@ for (const task of TASKS) {
 test('model-written code cannot read files, start processes, hang the checker or fake success', async () => {
   const task = { kind: 'code', exportName: 'f', cases: [[[], 1]] };
   assert.equal(await checkAnswer(task, 'export const f = () => 1;'), true);
+  assert.equal(await checkAnswer({ ...task, cases: [[[], []]] }, 'const names = Object.keys(process.env); export const f = () => names;'), true, 'the environment is empty');
   for (const source of [
     'import fs from "node:fs"; fs.readFileSync(process.execPath); export const f = () => 1;',
     'import { execFileSync } from "node:child_process"; execFileSync(process.execPath, ["-v"]); export const f = () => 1;',
@@ -68,6 +69,7 @@ test('the report contains exactly the numbers of the results', () => {
   const results = [fake(true, true), fake(false, true), fake(false, false), { agent: 'codex', task: 'code-y', kind: 'code', measured: false }];
   const report = buildReport({ startedAt: '2030-01-01T00:00:00Z', results });
   assert.match(report, /\| codex \| fake-model \| 1\/3 = 33% \(6-79%\) \| 2\/3 = 67% \(21-94%\) \| 1 \| 0 \| 1 \|/);
+  assert.match(report, /^2 tasks with answers that a program can check: 2 JavaScript functions with hidden tests, 0 questions/m);
   assert.match(report, /Reviews of wrong answers: 1, of which 1 were passed by mistake/);
   assert.match(buildReport({ results: [] }), /no results yet/);
   assert.equal(updateReadme('a <!-- benchmark:start -->old<!-- benchmark:end --> b', []), 'a <!-- benchmark:start -->\nNo results yet.\n<!-- benchmark:end --> b');

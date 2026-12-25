@@ -10,12 +10,13 @@ export function extractCode(answer) {
 
 const HARNESS = `
 import { isDeepStrictEqual } from 'node:util';
+for (const name of Object.keys(process.env)) delete process.env[name];
 const check = (actual, expected) => { if (!isDeepStrictEqual(actual, expected)) throw new Error('wrong result'); };
 `;
 
 /**
  * Run model-written code in a separate Node process without file, process or worker permissions,
- * with a time limit and an empty environment (on Windows it contains only SYSTEMROOT, which Node.js needs to start). This limits accidents; it is not a strong sandbox,
+ * with a time limit and an empty environment. (Windows adds system variables to every process; they are removed before the code is loaded.) This limits accidents; it is not a strong sandbox,
  * and network access is not blocked.
  */
 async function runIsolated(program) {
@@ -23,7 +24,7 @@ async function runIsolated(program) {
   const result = await runProcess({
     command: process.execPath, args: ['--permission', '--no-warnings', '--max-old-space-size=256', '--input-type=module', '-'],
     stdin: `${HARNESS}${program}\nprocess.stdout.write(${JSON.stringify(`\n${marker}\n`)});process.exit(0);`,
-    cwd: os.tmpdir(), env: process.env.SYSTEMROOT ? { SYSTEMROOT: process.env.SYSTEMROOT } : {}, timeoutMs: 10000
+    cwd: os.tmpdir(), env: {}, timeoutMs: 10000
   });
   return result.code === 0 && result.stdout.endsWith(`\n${marker}\n`);
 }
