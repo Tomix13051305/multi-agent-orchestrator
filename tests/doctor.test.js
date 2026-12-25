@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildDoctorReport } from '../src/cli.js';
+import { resolveConfig } from '../src/config.js';
+import { buildDoctorReport } from '../src/doctor.js';
 import { findAgy } from '../src/providers/gemini.js';
 
 function config(command) {
-  return { providers: { codex: { command }, gemini: { command }, local: { baseUrl: 'http://127.0.0.1:1/v1' } } };
+  return resolveConfig({ providers: { codex: { command }, gemini: { command }, local: { baseUrl: 'http://127.0.0.1:1/v1' } } });
 }
 
 test('doctor reports nonexistent configured CLI paths as unavailable', async () => {
@@ -25,7 +26,7 @@ test('doctor recognizes a default-discovered Antigravity executable', async (t) 
   if (process.platform !== 'win32') fs.chmodSync(executable, 0o755);
   const options = { home, env: { LOCALAPPDATA: '' } };
   const discovered = findAgy({ providers: { gemini: { command: null } } }, options);
-  const report = await buildDoctorReport(config(null), { root: home, geminiOptions: options });
+  const report = await buildDoctorReport(config(null), { geminiOptions: options });
   assert.equal(discovered, executable);
   assert.equal(report.gemini, true);
 });

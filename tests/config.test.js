@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { DEFAULT_CONFIG, loadConfig } from '../src/config.js';
+import { tempDir } from './helpers.js';
 
-test('loadConfig deep merges a JSON file and environment override', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mao-config-'));
+test('loadConfig deep merges a JSON file and environment override', (t) => {
+  const dir = tempDir(t);
   const file = path.join(dir, 'config.json');
   fs.writeFileSync(file, JSON.stringify({ providers: { codex: { command: '/bin/codex' } }, reviewer: 'gemini' }));
   const config = loadConfig({ path: file, env: { LOCAL_LLM_BASE_URL: 'http://127.0.0.1:9999/v1' } });
@@ -15,8 +15,8 @@ test('loadConfig deep merges a JSON file and environment override', () => {
   assert.equal(config.reviewer, 'gemini');
 });
 
-test('loadConfig reports invalid configuration values', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mao-config-'));
+test('loadConfig reports invalid configuration values', (t) => {
+  const dir = tempDir(t);
   const file = path.join(dir, 'config.json');
   fs.writeFileSync(file, JSON.stringify({ defaultAgent: 'other' }));
   assert.throws(() => loadConfig({ path: file, env: {} }), /defaultAgent/);

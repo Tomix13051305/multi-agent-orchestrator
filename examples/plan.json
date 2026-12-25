@@ -1,0 +1,9 @@
+{
+  "name": "Slugify helper",
+  "steps": [
+    { "id": "design", "type": "architecture", "prompt": "Describe in at most 10 lines how a slugify(text) function should treat spaces, punctuation, accents and empty input." },
+    { "id": "risks", "type": "analysis", "prompt": "List three edge cases that a slugify(text) function often gets wrong." },
+    { "id": "code", "type": "code", "write": true, "dependsOn": ["design", "risks"], "prompt": "Create slugify.js (ES module, no dependencies) and slugify.test.js for node:test. Follow the design and cover the listed edge cases." },
+    { "id": "docs", "type": "docs", "dependsOn": ["code"], "prompt": "Write a short usage note in Markdown for the slugify function described in the result of step code." }
+  ]
+}

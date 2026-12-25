@@ -7,8 +7,10 @@ import path from 'node:path';
 import { buildCodexInvocation, findCodex, runCodex } from '../src/providers/codex.js';
 import { buildGeminiInvocation, findAgy, runGemini } from '../src/providers/gemini.js';
 import { runLocal } from '../src/providers/local.js';
+import { runAgent } from '../src/agent.js';
+import { resolveConfig } from '../src/config.js';
 
-const config = { providers: { codex: { command: '/tmp/codex.js' }, gemini: { command: '/tmp/agy' }, local: { baseUrl: 'http://127.0.0.1:1/v1' } } };
+const config = resolveConfig({ providers: { codex: { command: '/tmp/codex.js' }, gemini: { command: '/tmp/agy' }, local: { baseUrl: 'http://127.0.0.1:1/v1' } } });
 
 test('buildCodexInvocation includes requested sandbox and model options', () => {
   const result = buildCodexInvocation({ prompt: 'task', write: true, model: 'model-x', effort: 'high', access: 'full', config });
@@ -58,7 +60,17 @@ test('findCodex skips a non-executable PATH entry on Unix', (t) => {
   t.after(() => { fs.rmSync(first, { recursive: true, force: true }); fs.rmSync(second, { recursive: true, force: true }); });
   fs.writeFileSync(path.join(first, 'codex'), 'placeholder', { mode: 0o644 });
   fs.writeFileSync(path.join(second, 'codex'), 'placeholder', { mode: 0o755 });
-  assert.equal(findCodex({ providers: { codex: { command: null } } }, path.join(first, 'empty'), { env: { PATH: `${first}${path.delimiter}${second}` } }), path.join(second, 'codex'));
+  assert.equal(findCodex({ providers: { codex: { command: null } } }, { env: { PATH: `${first}${path.delimiter}${second}` } }), path.join(second, 'codex'));
+});
+
+test('findCodex does not load a Codex package planted in the agent working directory', (t) => {
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'mao-codex-project-'));
+  t.after(() => fs.rmSync(project, { recursive: true, force: true }));
+  const planted = path.join(project, 'node_modules', '@openai', 'codex', 'bin', 'codex.js');
+  fs.mkdirSync(path.dirname(planted), { recursive: true });
+  fs.writeFileSync(planted, 'placeholder');
+  const found = findCodex({ providers: { codex: { command: null } } }, { env: { PATH: '' } });
+  assert.notEqual(found, planted);
 });
 
 test('runLocal sends a loopback request and removes reasoning markup', async (t) => {
@@ -80,6 +92,14 @@ test('runLocal sends a loopback request and removes reasoning markup', async (t)
   assert.equal(result.answer, 'visible');
   assert.equal(received.messages[0].content, 'hello');
   assert.equal(received.model, 'chosen');
+});
+
+test('runAgent records the model selected by the local provider', async () => {
+  const result = await runAgent({ agent: 'local', prompt: 'hello' }, {
+    config: { timeoutMs: 1000, providers: { local: { baseUrl: 'http://127.0.0.1:1/v1', model: null } } },
+    implementations: { local: async () => ({ status: 'ok', answer: 'done', model: 'discovered-model' }) }
+  });
+  assert.equal(result.model, 'discovered-model');
 });
 
 test('runLocal selects a configured or discovered non-embedding model and rejects non-text content', async (t) => {

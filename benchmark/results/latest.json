@@ -1,0 +1,625 @@
+{
+ "version": 1,
+ "startedAt": "2026-12-25T03:54:21.834Z",
+ "results": [
+  {
+   "task": "reason-days",
+   "kind": "reason",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 10807,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-graphemes",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 11046,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-intervals",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 11193,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-csv",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 22460,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-roman",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 14685,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-semver",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 3,
+   "durationMs": 58617,
+   "measured": true,
+   "before": false,
+   "after": true,
+   "answers": [
+    false,
+    true,
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "fail",
+     "correct": false
+    },
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "fail",
+     "correct": true
+    },
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-wrap",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 19524,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-lru",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 13686,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-brackets",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 12861,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-date-ranges",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 11075,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "code-calculator",
+   "kind": "code",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 33353,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "reason-letters",
+   "kind": "reason",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 3,
+   "durationMs": 48850,
+   "measured": true,
+   "before": false,
+   "after": true,
+   "answers": [
+    false,
+    false,
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "fail",
+     "correct": false
+    },
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "fail",
+     "correct": false
+    },
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "reason-weekday",
+   "kind": "reason",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 7035,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "reason-modulo",
+   "kind": "reason",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 14366,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "reason-base",
+   "kind": "reason",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 12432,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "reason-trace",
+   "kind": "reason",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 9547,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "reason-knights",
+   "kind": "reason",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 2,
+   "durationMs": 29968,
+   "measured": true,
+   "before": false,
+   "after": true,
+   "answers": [
+    false,
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "fail",
+     "correct": false
+    },
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "format-invoice",
+   "kind": "format",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 10276,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "format-sort",
+   "kind": "format",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 6363,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "format-csv",
+   "kind": "format",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 8903,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "format-lines",
+   "kind": "format",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 9403,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "format-mails",
+   "kind": "format",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 9119,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "format-regex",
+   "kind": "format",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 2,
+   "durationMs": 20289,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true,
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "fail",
+     "correct": true
+    },
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "task": "format-table",
+   "kind": "format",
+   "agent": "codex",
+   "model": "gpt-5.6-terra",
+   "status": "ok",
+   "verdict": "pass",
+   "cycles": 1,
+   "durationMs": 9908,
+   "measured": true,
+   "before": true,
+   "after": true,
+   "answers": [
+    true
+   ],
+   "reviews": [
+    {
+     "reviewer": "gpt",
+     "model": "gpt-5.6-terra",
+     "verdict": "pass",
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "finishedAt": "2026-12-25T04:09:26.160Z"
+}

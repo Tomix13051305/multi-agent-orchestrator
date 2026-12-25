@@ -3,14 +3,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { classify } from './classify.js';
 import { runProcess } from './process.js';
-
-const REMOVED_ENV = ['OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'GEMINI_API_KEY', 'GOOGLE_API_KEY', 'CLAUDECODE', 'CODEX_HOME'];
-
-function cleanEnv(env) {
-  const safe = { ...env };
-  for (const key of REMOVED_ENV) delete safe[key];
-  return safe;
-}
+import { runSandboxed } from '../security/sandbox.js';
 
 function executableFile(candidate, platform = process.platform) {
   try {
@@ -21,36 +14,38 @@ function executableFile(candidate, platform = process.platform) {
 }
 
 function pathBinary({ env = process.env, platform = process.platform } = {}) {
+  const isAbsolute = platform === 'win32' ? path.win32.isAbsolute : path.isAbsolute;
   if (platform === 'win32') {
     for (const item of (env.PATH ?? '').split(path.delimiter)) {
+      if (!item || !isAbsolute(item)) continue;
       const candidate = path.join(item, 'codex.exe');
       if (executableFile(candidate, platform)) return candidate;
     }
     return null;
   }
   for (const item of (env.PATH ?? '').split(path.delimiter)) {
+    if (!item || !isAbsolute(item)) continue;
     const candidate = path.join(item, 'codex');
     if (executableFile(candidate, platform)) return candidate;
   }
   return null;
 }
 
-/** Find a safe Codex executable using the configured path, package, then PATH. */
-export function findCodex(config = {}, root = process.cwd(), options = {}) {
+/** Find Codex: configured path, the package next to this project, then absolute PATH entries. The task folder is never searched. */
+export function findCodex(config = {}, options = {}) {
   const configured = config.providers?.codex?.command;
   if (configured) return configured;
-  const candidates = [path.join(root, 'node_modules', '@openai', 'codex', 'bin', 'codex.js')];
   try {
-    const require = createRequire(import.meta.url);
-    candidates.push(path.join(path.dirname(require.resolve('@openai/codex/package.json')), 'bin', 'codex.js'));
-  } catch {}
-  if (candidates.some((candidate) => fs.existsSync(candidate))) return candidates.find((candidate) => fs.existsSync(candidate));
+    const packaged = path.join(path.dirname(createRequire(import.meta.url).resolve('@openai/codex/package.json')), 'bin', 'codex.js');
+    if (fs.existsSync(packaged)) return packaged;
+  } catch { /* the optional package is not installed */ }
   return pathBinary(options);
 }
 
-/** Build the Codex CLI invocation for Codex or GPT roles. */
-export function buildCodexInvocation({ prompt, write = false, model, effort, access = 'project', config, root = process.cwd() }) {
-  const executable = findCodex(config, root);
+/** Build the Codex CLI invocation for the codex and gpt agents. In Docker the image provides the CLI. */
+export function buildCodexInvocation({ prompt, write = false, model, effort, access = 'project', config, sandboxMode = 'restricted' }) {
+  const docker = sandboxMode === 'docker';
+  const executable = docker ? 'codex' : findCodex(config);
   if (!executable) {
     const detail = process.platform === 'win32' ? 'Codex CLI not found. Windows .cmd shims are not supported; configure an executable path or install the package.' : 'Codex CLI not found. Configure providers.codex.command, install the package, or add codex to PATH.';
     return { error: detail };
@@ -59,12 +54,13 @@ export function buildCodexInvocation({ prompt, write = false, model, effort, acc
     return { error: 'Windows .cmd Codex shims are not supported; configure an executable path or install the package.' };
   }
   const argv = ['exec', '--skip-git-repo-check', '--sandbox', write ? 'workspace-write' : 'read-only', '--color', 'never'];
-  if (process.platform === 'win32') argv.push('-c', 'windows.sandbox=unelevated');
+  if (process.platform === 'win32' && !docker) argv.push('-c', 'windows.sandbox=unelevated');
   argv.push('-c', 'approval_policy=never');
   if (write && access === 'full') argv.push('-c', 'sandbox_workspace_write.network_access=true');
   if (model) argv.push('-m', model);
   if (effort) argv.push('-c', `model_reasoning_effort=${JSON.stringify(effort)}`);
   argv.push('-');
+  if (docker) return { cli: 'codex', args: argv, stdin: prompt };
   return executable.endsWith('.js') ? { command: process.execPath, args: [executable, ...argv], stdin: prompt } : { command: executable, args: argv, stdin: prompt };
 }
 
@@ -78,10 +74,10 @@ function errorTail(stderr = '') {
 }
 
 /** Execute Codex CLI and normalize provider failures into a result object. */
-export async function runCodex(options, { config, run = runProcess, root = process.cwd() } = {}) {
-  const invocation = buildCodexInvocation({ ...options, config, root });
+export async function runCodex(options, { config, run = runProcess } = {}) {
+  const invocation = buildCodexInvocation({ ...options, config });
   if (invocation.error) return { status: 'error', answer: '', error: invocation.error };
-  const result = await run({ ...invocation, cwd: options.cwd, env: cleanEnv(options.env ?? process.env), timeoutMs: options.timeoutMs, signal: options.signal });
+  const result = await runSandboxed(invocation, { ...options, config, run });
   const status = classify(result);
-  return { status, answer: finalMessage(result.stdout), error: status === 'ok' ? undefined : errorTail(result.stderr), stdout: result.stdout, stderr: result.stderr };
+  return { status, answer: finalMessage(result.stdout), error: status === 'ok' ? undefined : errorTail(result.stderr) };
 }

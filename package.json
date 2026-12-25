@@ -1,13 +1,18 @@
 {
   "name": "multi-agent-orchestrator",
-  "version": "0.1.0",
-  "description": "Secure multi-agent AI orchestrator",
+  "version": "1.0.0",
+  "description": "Secure multi-agent AI orchestrator: Claude plans, Codex/GPT/Gemini/local LLM execute, automated review loop",
+  "keywords": ["multi-agent", "llm", "ai-security", "mcp", "soc"],
+  "repository": { "type": "git", "url": "git+https://github.com/Tomix13051305/multi-agent-orchestrator.git" },
   "type": "module",
   "bin": { "mao": "src/cli.js" },
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "test": "node --test --test-isolation=none",
-    "demo": "node examples/demo.js"
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "demo": "node --disable-warning=ExperimentalWarning examples/demo.js",
+    "benchmark": "node --disable-warning=ExperimentalWarning benchmark/run.js",
+    "benchmark:report": "node benchmark/report.js"
   },
   "license": "MIT",
   "optionalDependencies": { "@openai/codex": "0.179.0" }

@@ -1,10 +1,12 @@
 {
   "dataDir": ".mao",
-  "defaultAgent": "codex",
   "reviewer": "gpt",
   "providers": {
-    "local": {
-      "baseUrl": "http://localhost:1234/v1"
-    }
-  }
+    "local": { "baseUrl": "http://localhost:1234/v1", "model": null }
+  },
+  "agents": {
+    "codex": { "model": null, "effort": "medium" },
+    "gpt": { "model": null, "effort": "medium" }
+  },
+  "sandbox": { "mode": "auto" }
 }

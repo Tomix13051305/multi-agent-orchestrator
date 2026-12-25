@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>multi-agent-orchestrator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>multi-agent-orchestrator</h1>
+    <span id="demo" class="tag demo" hidden>DEMO data</span>
+    <p id="connection" role="status">Loading</p>
+  </header>
+  <main>
+    <section class="wide" aria-labelledby="running-title"><h2 id="running-title">Running now</h2><div id="running" class="scroll" tabindex="0" role="region" aria-labelledby="running-title"></div></section>
+    <section aria-labelledby="limits-title"><h2 id="limits-title">Provider limits</h2><div id="limits" class="scroll" tabindex="0" role="region" aria-labelledby="limits-title"></div></section>
+    <section aria-labelledby="plans-title"><h2 id="plans-title">Plans</h2><div id="plans"></div></section>
+    <section class="wide" aria-labelledby="tasks-title"><h2 id="tasks-title">Recent tasks</h2><div id="tasks" class="scroll" tabindex="0" role="region" aria-labelledby="tasks-title"></div></section>
+    <section aria-labelledby="stats-title"><h2 id="stats-title">Review results per agent</h2><div id="stats" class="scroll" tabindex="0" role="region" aria-labelledby="stats-title"></div></section>
+    <section aria-labelledby="audit-title"><h2 id="audit-title">Audit log</h2><p id="chain"></p><div id="events" class="scroll events" tabindex="0" role="region" aria-labelledby="audit-title"></div></section>
+  </main>
+</body>
+</html>
